@@ -1,0 +1,10 @@
+# id<TAB>display name<TAB>description<TAB>handler<TAB>sources
+urls	URL and path references	Absolute URLs, relative paths, source maps, and link-like strings	detect_urls	body
+comments	Comments	HTML, JavaScript, CSS, XML and template comment indicators	detect_comments	body
+scripts	Client-side scripts	Script references, source maps, and risky client-side code indicators	detect_scripts	body
+api	API artifacts	API routes, GraphQL, OpenAPI and Swagger references	detect_api	body
+secrets	Secret-like values	Conservative indicators for possible credentials and tokens; values redacted by default	detect_secrets	body
+debug	Debug artifacts	Debug statements, development mode, verbose diagnostics and debug flags	detect_debug	body
+errors	Error disclosures	Stack traces, framework errors, exceptions and server-side error messages	detect_errors	body
+files	Interesting files	Backup, configuration, archive, log and source-map references	detect_files	body
+security	Security indicators	Security headers and references to security-relevant endpoints	detect_security	body,headers

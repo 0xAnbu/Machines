@@ -1,0 +1,30 @@
+# section<TAB>id<TAB>mode(literal|regex)<TAB>pattern<TAB>description<TAB>severity<TAB>confidence<TAB>flags
+urls	url-absolute	regex	https?://[^"' <>\\]+	Absolute URL reference	info	medium	body
+urls	url-relative	regex	(^|["'=( ])(/[A-Za-z0-9_./?%&=+#~-]+)	Relative path or endpoint reference	info	medium	body
+urls	sourcemap	regex	sourceMappingURL=\S+	Source-map reference	low	medium	body
+comments	html-comment	regex	<!--.*-->	HTML comment may disclose implementation notes	low	medium	body
+comments	js-comment	regex	(^|[[:space:]])//.*(TODO|FIXME|HACK|password|auth|token)	Potentially relevant JavaScript comment	low	medium	body
+comments	block-comment	regex	/\*.*(TODO|FIXME|HACK|password|auth|token).*\*/	Potentially relevant block comment	low	medium	body
+scripts	script-tag	regex	<script[^>]*src=["'][^"']+	External script reference	info	high	body
+scripts	eval	regex	\beval[[:space:]]*\(	Dynamic JavaScript evaluation indicator	medium	medium	body
+scripts	innerhtml	regex	\.innerHTML[[:space:]]*=	Potentially unsafe DOM assignment; context required	medium	low	body
+scripts	sourcemap-comment	regex	sourceMappingURL=	Source-map directive	low	high	body
+api	graphql	regex	/graphql|__schema|__type[[:space:]]*\(	GraphQL endpoint or introspection artifact	info	medium	body
+api	openapi	regex	openapi|swagger-ui|swagger\.json|api-docs	OpenAPI or Swagger artifact	info	medium	body
+api	api-route	regex	/api/v[0-9]+/[A-Za-z0-9_./{}:-]*	Versioned API route reference	info	medium	body
+secrets	private-key	regex	-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----	Private-key marker	critical	medium	body
+secrets	credential-assignment	regex	(password|passwd|client_secret|api[_-]?key|access[_-]?token)["'[:space:]]*[:=]["'[:space:]]*[A-Za-z0-9_./+=-]{8,}	Possible hardcoded credential or token	high	low	body
+secrets	aws-key	regex	AKIA[0-9A-Z]{16}	AWS access key identifier pattern	high	medium	body
+secrets	jwt	regex	eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{8,}	JWT-like token	medium	medium	body
+debug	debug-call	regex	console\.(log|debug|trace)[[:space:]]*\(	Client-side debug call	low	medium	body
+debug	debug-flag	regex	(debug["']?[[:space:]]*[:=][[:space:]]*(true|1)|NODE_ENV["']?[[:space:]]*[:=][[:space:]]*["']development)	Debug or development-mode indicator	medium	medium	body
+errors	stacktrace	regex	(at [A-Za-z0-9_./:-]+\([^)]+\)|Traceback \(most recent call last\)|Exception in thread)	Stack trace indicator	medium	medium	body
+errors	framework-error	regex	(Traceback|Fatal error|Unhandled exception|SQLSTATE\[|Internal Server Error)	Application/framework error disclosure indicator	medium	medium	body
+files	backup-file	regex	[A-Za-z0-9_.-]+\.(bak|backup|old|orig|save|swp)([?"'[:space:]]|$)	Backup-file reference	medium	medium	body
+files	config-file	regex	[A-Za-z0-9_./-]+\.(env|ini|conf|config|yaml|yml|toml)([?"'[:space:]]|$)	Configuration-file reference	medium	medium	body
+files	archive-file	regex	[A-Za-z0-9_./-]+\.(zip|tar|gz|tgz|7z|rar)([?"'[:space:]]|$)	Archive-file reference	low	medium	body
+files	log-file	regex	[A-Za-z0-9_./-]+\.log([?"'[:space:]]|$)	Log-file reference	low	medium	body
+security	security-endpoint	regex	/(\.well-known/|security\.txt|robots\.txt|sitemap\.xml)	Security or site-metadata endpoint reference	info	medium	body
+security	csp-header	regex	^content-security-policy:	Content-Security-Policy response header observed	info	high	headers
+security	hsts-header	regex	^strict-transport-security:	HSTS response header observed	info	high	headers
+security	xfo-header	regex	^x-frame-options:	X-Frame-Options response header observed	info	high	headers
